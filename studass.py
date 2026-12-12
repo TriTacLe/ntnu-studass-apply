@@ -31,7 +31,7 @@ EXIT_ROUND_CLOSED = 3
 EXIT_UNVERIFIED = 4
 EXIT_UNREACHABLE = 5
 
-NTNU_USER = os.environ.get("NTNU_USER", "trile@stud.ntnu.no")
+NTNU_USER = os.environ.get("NTNU_USER", "")
 LOGIN_TIMEOUT_MS = 600_000
 IDP_HOSTS = ("idp.feide.no", "auth.dataporten.no", "login.microsoftonline.com", "login.microsoft.com")
 
@@ -388,6 +388,8 @@ def cmd_preflight(args):
 
 
 def cmd_login(args):
+    if not args.user:
+        die(EXIT_UNVERIFIED, "no user given, set NTNU_USER or pass --user you@stud.ntnu.no")
     ok, message = reachable()
     if not ok:
         die(EXIT_UNREACHABLE, message)
