@@ -59,11 +59,11 @@ flowchart TD
 It waits ten minutes, since the phone tap is yours. The Chromium profile sits in
 `~/.local/share/studass/profile`, so the next round usually wants the tap and little else.
 
-User defaults to `trile@stud.ntnu.no`, override with `--user` or `NTNU_USER`. Password comes
+Set the user with `NTNU_USER` or `--user`, there is no default. Password comes
 from `NTNU_PASSWORD_FILE`, then the keyring, then `NTNU_PASSWORD`, and otherwise the window
 waits for you to type it. To stop typing it:
 
-    secret-tool store --label="NTNU Feide" service studass username trile@stud.ntnu.no
+    secret-tool store --label="NTNU Feide" service studass username you@stud.ntnu.no
 
 ## Order
 
