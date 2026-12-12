@@ -416,12 +416,18 @@ def cmd_dump(args):
             print("wrote", target)
 
 
+def stale_round(title, today):
+    # Autumn applications open in spring, so from August on the next autumn is next year.
+    target = today.year + 1 if today.month >= 8 else today.year
+    return bool(re.search(r"Høst", title, re.IGNORECASE)) and str(target) not in title
+
+
 def cmd_list(args):
     with portal(headless=not args.headed) as (_ctx, page):
         require_session(page)
         title = round_title(page)
         print("Round:", title or "unknown")
-        if re.search(r"Høst", title, re.IGNORECASE) and not re.search(r"2027", title):
+        if stale_round(title, date.today()):
             die(EXIT_ROUND_CLOSED, "the portal still shows an autumn round, the spring round is not open")
         print("Deadline:", deadline(page) or "not stated on this page")
         select, _, _ = discover_form(page)
