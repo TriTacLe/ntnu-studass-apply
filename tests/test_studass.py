@@ -1,3 +1,5 @@
+from datetime import date
+
 import studass
 
 
@@ -122,6 +124,20 @@ class TestApplied:
 
     def test_empty_code_is_never_applied(self):
         assert not studass.applied(["TDT4100"], "")
+
+
+class TestStaleRound:
+    def test_last_autumn_is_stale_in_december(self):
+        assert studass.stale_round("Høst 2026", date(2026, 12, 12))
+
+    def test_next_autumn_is_current_in_december(self):
+        assert not studass.stale_round("Høst 2027", date(2026, 12, 12))
+
+    def test_same_year_autumn_is_current_in_spring(self):
+        assert not studass.stale_round("Høst 2027", date(2027, 3, 1))
+
+    def test_a_spring_round_is_never_stale(self):
+        assert not studass.stale_round("Vår 2027", date(2026, 12, 12))
 
 
 class TestHost:
