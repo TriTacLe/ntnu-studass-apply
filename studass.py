@@ -482,7 +482,8 @@ def cmd_apply(args):
         print(f"{len(plan)} listing(s) in priority order, {len(active)} already registered")
         if not args.submit:
             for n, option in enumerate(plan, 1):
-                print(f"  {n:>3}. {option['label'][:72]:<72} would submit")
+                verdict = "already applied" if applied(active, option["code"]) else "would submit"
+                print(f"  {n:>3}. {option['label'][:72]:<72} {verdict}")
             print("\nComment that would be sent:\n" + (comment or "(comment.txt is empty)"))
             print("\nDry run. Add --submit to register these.")
             return
@@ -490,6 +491,9 @@ def cmd_apply(args):
         failed = []
         for n, option in enumerate(plan, 1):
             name = option["label"][:50]
+            if applied(active, option["code"]):
+                print(f"{n:>3}. {name} already applied, skipping")
+                continue
             goto(page, APPLY_PAGE)
             select, comment_field, submit = discover_form(page)
             if not (select and submit):
